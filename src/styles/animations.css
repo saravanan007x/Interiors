@@ -1,0 +1,111 @@
+/* ------------------------------------------------------------------ */
+/* Animation base states                                               */
+/* Elements are only hidden when JS has confirmed motion is welcome.   */
+/* ------------------------------------------------------------------ */
+
+.motion-ok [data-split] {
+  opacity: 0;
+}
+
+.motion-ok [data-reveal] {
+  opacity: 0;
+}
+
+.motion-ok [data-clip] {
+  clip-path: inset(0 0 100% 0);
+}
+
+.split-line {
+  display: block;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.06em;
+  will-change: transform;
+}
+
+[data-parallax] {
+  will-change: transform;
+}
+
+/* Subtle architectural sheen on project cards */
+.project-card__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(250, 249, 246, 0.14) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 1.15s var(--ease-lux);
+  pointer-events: none;
+}
+
+.project-card:hover .project-card__media::before {
+  transform: translateX(120%);
+}
+
+/* Subtle 3D perspective container for editorial depth */
+.projects__grid,
+.h-gallery__viewport,
+.testimonials__stage {
+  perspective: 1400px;
+}
+
+@keyframes scrollHint {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slowDrift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(0, -1.5%, 0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion — everything stays visible and still                 */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .motion-ok [data-split],
+  .motion-ok [data-reveal],
+  .motion-ok [data-clip],
+  .motion-ok .split-line {
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .cursor {
+    display: none !important;
+  }
+
+  .hero__scroll i::after {
+    animation: none;
+  }
+
+  .project-card__media::before {
+    display: none;
+  }
+}
